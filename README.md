@@ -107,7 +107,7 @@ When a translator split one source paragraph into two target paragraphs, the ent
 | Tool | Role | Language |
 |---|---|---|
 | [paraligilo](https://github.com/sypianski/paraligilo) | writer (aligner) | Python |
-| [Rosetta](https://github.com/sypianski/koreader-rosetta) (KOReader plugin) | reader | Lua |
+| [Rosetta](https://github.com/sypianski/rosetta.koplugin) (KOReader plugin) | reader | Lua |
 
 Add yours via pull request.
 
