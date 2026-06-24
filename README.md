@@ -1,4 +1,4 @@
-# epub-parallel-align
+# parallel-align-spec
 
 A minimal open specification for bilingual EPUB paragraph alignment.
 
