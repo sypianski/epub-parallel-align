@@ -16,7 +16,7 @@ This spec uses **content hashes** as keys: `MD5(normalize(src_paragraph))`. The 
 ## Sidecar location
 
 ```
-<book.epub>.sdr/rosetta-aligned.json
+<book.epub>.sdr/parallel-aligned.json
 ```
 
 The `.sdr/` directory is KOReader's standard per-book metadata folder. Syncing `.sdr/` via Syncthing, rsync, or any file sync tool carries alignment data alongside the book.
@@ -31,7 +31,7 @@ Minimal valid example:
 
 ```json
 {
-  "rosetta_align_version": 1,
+  "epa_version": 1,
   "src": { "file": "book-it.epub", "lang": "it" },
   "tgt": { "file": "book-pl.epub", "lang": "pl" },
   "method": "embeddings",
@@ -100,7 +100,7 @@ When a translator split one source paragraph into two target paragraphs, the ent
 
 ## Versioning
 
-`rosetta_align_version` is an integer. This document describes version **1**. Breaking changes (new required fields, changed normalization) increment the version. Additive changes (new optional fields) do not.
+`epa_version` is an integer. This document describes version **1**. Breaking changes (new required fields, changed normalization) increment the version. Additive changes (new optional fields) do not.
 
 ## Known implementations
 

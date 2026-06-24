@@ -4,10 +4,10 @@
   "title": "epub-parallel-align v1",
   "description": "Bilingual EPUB paragraph-alignment sidecar. Keyed by MD5 of normalized source paragraph text.",
   "type": "object",
-  "required": ["rosetta_align_version", "src", "tgt", "by_hash"],
+  "required": ["epa_version", "src", "tgt", "by_hash"],
   "additionalProperties": false,
   "properties": {
-    "rosetta_align_version": {
+    "epa_version": {
       "type": "integer",
       "const": 1,
       "description": "Schema version. Increment on breaking changes."
