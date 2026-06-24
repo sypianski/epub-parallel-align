@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://epub-parallel-align.github.io/schema/v1.json",
+  "title": "epub-parallel-align v1",
+  "description": "Bilingual EPUB paragraph-alignment sidecar. Keyed by MD5 of normalized source paragraph text.",
+  "type": "object",
+  "required": ["rosetta_align_version", "src", "tgt", "by_hash"],
+  "additionalProperties": false,
+  "properties": {
+    "rosetta_align_version": {
+      "type": "integer",
+      "const": 1,
+      "description": "Schema version. Increment on breaking changes."
+    },
+    "src": {
+      "$ref": "#/$defs/langRef",
+      "description": "Source language / file."
+    },
+    "tgt": {
+      "$ref": "#/$defs/langRef",
+      "description": "Target language / file."
+    },
+    "method": {
+      "type": "string",
+      "enum": ["gale-church", "embeddings", "llm", "hybrid", "manual"],
+      "description": "Alignment algorithm used to produce this file."
+    },
+    "generator": {
+      "type": "string",
+      "description": "Tool name and version (e.g. \"paraligilo 0.2.1\")."
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 UTC timestamp."
+    },
+    "stats": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "src_paragraphs":  { "type": "integer", "minimum": 0 },
+        "matched":         { "type": "integer", "minimum": 0 },
+        "low_confidence":  { "type": "integer", "minimum": 0 }
+      }
+    },
+    "by_hash": {
+      "type": "object",
+      "description": "Map from MD5(normalize(src_paragraph)) → alignment entry.",
+      "additionalProperties": { "$ref": "#/$defs/entry" }
+    }
+  },
+  "$defs": {
+    "langRef": {
+      "type": "object",
+      "required": ["lang"],
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "type": "string",
+          "description": "EPUB filename (basename). Omit when same file contains both languages."
+        },
+        "lang": {
+          "type": "string",
+          "pattern": "^[a-z]{2,3}(-[A-Z][a-z]{3})?(-[A-Z]{2}|[0-9]{3})?$",
+          "description": "BCP 47 language tag (e.g. \"it\", \"pl\", \"zh-Hant\")."
+        }
+      }
+    },
+    "entry": {
+      "type": "object",
+      "required": ["tgt"],
+      "additionalProperties": false,
+      "properties": {
+        "tgt": {
+          "type": "string",
+          "description": "Aligned target paragraph(s). Multiple paragraphs joined with \\n\\n."
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Alignment confidence [0,1]. Consumers should ignore entries below their threshold (suggested default: 0.6)."
+        }
+      }
+    }
+  }
+}
